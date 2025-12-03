@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica SalvMed</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://unpkg.com/scrollreveal"></script>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="img/logo.png" alt="Salvatore Logo" class="logo-img">
+                <h1>Salv<span>Med</span></h1>
+            </div>
+            <div class="hamburger" id="hamburger-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav id="nav-menu">
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#specialties">Especialidades</a></li>
+                    <li><a href="#about">Sobre</a></li>
+                    <li><a href="#promotions">Ofertas</a></li>
+                    <li><a href="#units">Unidades</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                    <li><a href="dashboard.html" class="btn-login">Área do Cliente</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero reveal">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h2>Cuidando da sua saúde com excelência</h2>
+                <p>Agende sua consulta com os melhores especialistas da região. Atendimento humanizado e tecnologia de
+                    ponta.</p>
+                <a href="dashboard.html" class="btn-primary">Agendar Consulta</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="specialties" class="specialties reveal">
+        <div class="container">
+            <h2>Nossas Especialidades</h2>
+            <div class="carousel-wrapper">
+                <button class="carousel-btn prev" onclick="scrollCarousel(-1)">&#10094;</button>
+                <div class="specialty-carousel" id="specialty-list">
+                    <!-- Specialties will be loaded here via JS -->
+                </div>
+                <button class="carousel-btn next" onclick="scrollCarousel(1)">&#10095;</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about reveal">
+        <div class="container">
+            <h2>Sobre a SalvMed</h2>
+            <p>A SalvMed é referência em atendimento médico, oferecendo diversas especialidades para cuidar de você e
+                sua família. Nossa missão é proporcionar saúde e bem-estar com qualidade, agilidade e humanização.</p>
+            <p style="margin-top: 1rem;">Contamos com uma equipe multidisciplinar altamente qualificada e uma
+                infraestrutura moderna para realizar consultas e exames com total conforto e segurança. Estamos
+                localizados no coração da cidade, com fácil acesso e estacionamento próprio.</p>
+        </div>
+    </section>
+
+    <!-- Counters Section -->
+    <section class="stats-section reveal">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <i class="fas fa-file-medical"></i>
+                    <h3 class="counter" data-target="150000">+0</h3>
+                    <p>Exames realizados anualmente</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3 class="counter" data-target="7">0</h3>
+                    <p>Unidades para melhor atender sua família</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-user-md"></i>
+                    <h3 class="counter" data-target="155">0</h3>
+                    <p>Profissionais envolvidos em todas as unidades</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-users"></i>
+                    <h3 class="counter" data-target="43245">+0</h3>
+                    <p>Clientes satisfeitos com nossos serviços</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotions Section -->
+    <section id="promotions" class="promotions reveal">
+        <div class="container">
+            <h2>Ofertas Relâmpago</h2>
+            <div class="promotions-grid">
+                <div class="promo-card">
+                    <div class="promo-badge">Oferta</div>
+                    <h3>Check-up Completo</h3>
+                    <p>Consultas + Exames Laboratoriais</p>
+                    <div class="price">
+                        <span class="old-price">R$ 450</span>
+                        <span class="new-price">R$ 299</span>
+                    </div>
+                    <button class="btn-primary" onclick="window.location.href='dashboard.html'">Aproveitar</button>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-badge">Popular</div>
+                    <h3>Plano Familiar</h3>
+                    <p>Cobertura para até 4 pessoas</p>
+                    <div class="price">
+                        <span class="old-price">R$ 120/mês</span>
+                        <span class="new-price">R$ 89/mês</span>
+                    </div>
+                    <button class="btn-primary" onclick="window.location.href='dashboard.html'">Assinar</button>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-badge">Exclusivo</div>
+                    <h3>Saúde da Mulher</h3>
+                    <p>Ginecologia + Mastologia + Exames</p>
+                    <div class="price">
+                        <span class="old-price">R$ 380</span>
+                        <span class="new-price">R$ 250</span>
+                    </div>
+                    <button class="btn-primary" onclick="window.location.href='dashboard.html'">Agendar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Unit Photos Section -->
+    <section id="units" class="units reveal">
+        <div class="container">
+            <h2>Conheça Nossa Unidade</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="img/clinic_interior.png" alt="Recepção">
+                </div>
+                <div class="gallery-item">
+                    <img src="img/clinic_interior.png" alt="Consultório">
+                </div>
+                <div class="gallery-item">
+                    <img src="img/clinic_interior.png" alt="Sala de Exames">
+                </div>
+                <div class="gallery-item">
+                    <img src="img/clinic_facade.png" alt="Fachada">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="testimonials reveal">
+        <div class="container">
+            <h2>O Que Dizem os Nossos Clientes</h2>
+            <div class="google-rating">
+                <h3>EXCELENTE</h3>
+                <div class="stars">★★★★★</div>
+                <p>Com base em 47 avaliações <span>Google</span></p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="user-info">
+                        <div class="avatar">M</div>
+                        <div>
+                            <h4>Maria Amorim</h4>
+                            <span class="date">1 ano atrás</span>
+                        </div>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg"
+                            alt="Google" class="google-icon">
+                    </div>
+                    <div class="stars">★★★★★</div>
+                    <p>Excelente! tudo muito bem organizado, funcionários muitíssimo acolhedores.</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="user-info">
+                        <div class="avatar" style="background: #008080;">S</div>
+                        <div>
+                            <h4>Samia</h4>
+                            <span class="date">1 ano atrás</span>
+                        </div>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg"
+                            alt="Google" class="google-icon">
+                    </div>
+                    <div class="stars">★★★★★</div>
+                    <p>Lugar de paz e reflexão. Tudo limpo e organizado.</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="user-info">
+                        <div class="avatar" style="background: #778899;">C</div>
+                        <div>
+                            <h4>Carmen Silvia</h4>
+                            <span class="date">1 ano atrás</span>
+                        </div>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg"
+                            alt="Google" class="google-icon">
+                    </div>
+                    <div class="stars">★★★★★</div>
+                    <p>Atendimento excelente e humanizado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="team reveal">
+        <div class="container">
+            <h2>Conheça Nosso Corpo Clínico</h2>
+            <div class="carousel-wrapper" id="team-carousel-wrapper">
+                <button class="carousel-btn prev" onclick="scrollTeamCarousel(-1)">&#10094;</button>
+                <div class="specialty-carousel" id="team-list">
+                    <!-- Doctor 1 -->
+                    <div class="team-card specialty-card">
+                        <div class="team-img">
+                            <img src="img/doctor_larissa.png" alt="Dra. Larissa Dantas">
+                        </div>
+                        <div class="team-info">
+                            <h3>Dra. Larissa Dantas</h3>
+                            <p>Cardiologia</p>
+                        </div>
+                    </div>
+                    <!-- Doctor 2 -->
+                    <div class="team-card specialty-card">
+                        <div class="team-img">
+                            <img src="img/doctor_synthia.png" alt="Dra. Synthia Gonçalves">
+                        </div>
+                        <div class="team-info">
+                            <h3>Dra. Synthia Gonçalves</h3>
+                            <p>Gastroenterologia e Clínica Médica</p>
+                        </div>
+                    </div>
+                    <!-- Doctor 3 -->
+                    <div class="team-card specialty-card">
+                        <div class="team-img">
+                            <img src="img/doctor_matheus.png" alt="Dr. Matheus Araújo">
+                        </div>
+                        <div class="team-info">
+                            <h3>Dr. Matheus Araújo</h3>
+                            <p>Clínica Médica</p>
+                        </div>
+                    </div>
+                    <!-- Doctor 4 -->
+                    <div class="team-card specialty-card">
+                        <div class="team-img">
+                            <img src="img/doctor_lucas.png" alt="Dr. Lucas Goulart">
+                        </div>
+                        <div class="team-info">
+                            <h3>Dr. Lucas Goulart</h3>
+                            <p>Médico e Sócio</p>
+                        </div>
+                    </div>
+                    <!-- Doctor 5 -->
+                    <div class="team-card specialty-card">
+                        <div class="team-img">
+                            <img src="img/doctor_goulart.png" alt="Dr. Goulart Neto">
+                        </div>
+                        <div class="team-info">
+                            <h3>Dr. Goulart Neto</h3>
+                            <p>Médico e Cofundador</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-btn next" onclick="scrollTeamCarousel(1)">&#10095;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Section -->
+    <section id="instagram" class="instagram reveal">
+        <div class="container">
+            <h2>Siga-nos no Instagram</h2>
+            <div class="insta-header">
+                <div class="insta-avatar">
+                    <img src="img/logo.png" alt="SalvMed Instagram">
+                </div>
+                <div class="insta-info">
+                    <h3>@salvmed</h3>
+                    <p>💚 Cuidar e amparar. Sempre.<br>🌟 Salvatore Vida</p>
+                    <a href="https://instagram.com/salv.med" target="_blank" class="btn-primary"
+                        style="padding: 0.5rem 1rem; font-size: 0.9rem; margin-top: 0.5rem;">Seguir</a>
+                </div>
+            </div>
+            <div class="insta-grid" id="insta-feed">
+                <!-- Posts will be loaded via JS -->
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container" style="position: relative; overflow: hidden;">
+            <!-- Background Icon -->
+            <div class="footer-bg-icon">
+                <img src="img/logo.png" alt=""
+                    style="position: absolute; bottom: -50px; right: -50px; opacity: 0.05; width: 300px; filter: brightness(0) invert(1);">
+            </div>
+
+            <div class="footer-header"
+                style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 2rem; margin-bottom: 2rem; position: relative; z-index: 1;">
+                <div class="logo">
+                    <img src="img/logo.png" alt="SalvMed Logo" class="logo-img"
+                        style="filter: brightness(0) invert(1);">
+                    <h1 style="color: #FFD700;">SalvMed</h1>
+                </div>
+                <a href="#contact" class="btn-primary" style="background: #FFD700; color: #006400;">Quer mais
+                    informações?</a>
+            </div>
+
+            <div class="footer-links" style="text-align: center; margin-bottom: 2rem; position: relative; z-index: 1;">
+                <h3
+                    style="color: #fff; margin-bottom: 1rem; border-bottom: 1px solid #FFD700; display: inline-block; padding-bottom: 5px;">
+                    Links Rápidos</h3>
+                <ul
+                    style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; list-style: none; padding: 0;">
+                    <li><a href="#home" style="color: #fff; text-decoration: none;">Início</a></li>
+                    <li><a href="#specialties" style="color: #fff; text-decoration: none;">Especialidades</a></li>
+                    <li><a href="#about" style="color: #fff; text-decoration: none;">Sobre Nós</a></li>
+                    <li><a href="#promotions" style="color: #fff; text-decoration: none;">Ofertas</a></li>
+                    <li><a href="#units" style="color: #fff; text-decoration: none;">Unidades</a></li>
+                    <li><a href="#contact" style="color: #fff; text-decoration: none;">Contato</a></li>
+                    <li><a href="dashboard.html" style="color: #fff; text-decoration: none;">Área do Cliente</a></li>
+                </ul>
+            </div>
+
+            <div class="social-links"
+                style="justify-content: center; margin-bottom: 2rem; position: relative; z-index: 1;">
+                <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            </div>
+
+            <div class="footer-bottom"
+                style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem; font-size: 0.8rem; color: #fff; background-color: #004d00; margin: 0 -20px; padding: 1rem 20px; position: relative; z-index: 1;">
+                <p>Complexo SalvMed @ 2024. Todos os direitos reservados</p>
+                <p>Design By - @Analise Digital MKT</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <a href="https://wa.me/5598988260000" target="_blank" class="btn-whatsapp-float">
+        <i class="fab fa-whatsapp"></i> Fale no WhatsApp
+    </a>
+
+    <div class="privacy-banner" id="privacy-banner">
+        <div class="privacy-content">
+            <h3>Controle sua privacidade <span style="float: right; font-size: 0.8rem; color: #666;">AdOpt</span></h3>
+            <p>Nosso site usa cookies para melhorar a navegação.</p>
+            <div class="privacy-links">
+                <a href="#">Política de Privacidade</a> - <a href="#">Política de Cookies</a> - <a href="#">Opt-out</a>
+            </div>
+            <div class="privacy-buttons">
+                <button class="btn-reject" onclick="acceptPrivacy(false)">Minhas opções</button>
+                <button class="btn-reject" onclick="acceptPrivacy(false)">Rejeitar</button>
+                <button class="btn-accept" onclick="acceptPrivacy(true)">Aceitar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

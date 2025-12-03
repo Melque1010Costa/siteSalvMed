@@ -1,0 +1,10 @@
+[dotenv@17.2.3] injecting env (5) from .env -- tip: 👥 sync secrets across teammates & machines: https://dotenvx.com/ops
+[dotenv@17.2.3] injecting env (0) from .env -- tip: 🛠️  run anywhere with `dotenvx run -- yourcommand`
+DB Config: {
+  host: 'localhost',
+  user: 'root',
+  database: 'salvmed',
+  passwordLength: 7
+}
+Server running on port 3000
+Database connection successful: [ { '1': 1 } ]
