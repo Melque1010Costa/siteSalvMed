@@ -24,8 +24,8 @@ router.post('/doctors', async (req, res) => {
 
         // 2. Create Doctor Profile
         await connection.query(
-            'INSERT INTO doctors (user_id, specialty_id, crm, bio) VALUES (?, ?, ?, ?)',
-            [userId, specialtyId, crm, bio]
+            'INSERT INTO doctors (user_id, specialty_id, crm, bio, room) VALUES (?, ?, ?, ?, ?)',
+            [userId, specialtyId, crm, bio, req.body.room]
         );
 
         await connection.commit();
@@ -43,7 +43,7 @@ router.post('/doctors', async (req, res) => {
 router.get('/doctors', async (req, res) => {
     try {
         const [rows] = await db.query(`
-            SELECT d.id, u.name, u.email, s.name as specialty, d.crm 
+            SELECT d.id, u.name, u.email, s.name as specialty, d.crm, d.room 
             FROM doctors d
             JOIN users u ON d.user_id = u.id
             JOIN specialties s ON d.specialty_id = s.id
@@ -90,21 +90,56 @@ router.get('/stats', async (req, res) => {
 
 // Get specific doctor's appointments (for Admin view)
 router.get('/doctors/:id/appointments', async (req, res) => {
+    const doctorId = req.params.id;
+    const { startDate, endDate } = req.query; // Optional date range
+
     try {
-        const doctorId = req.params.id;
-        const [rows] = await db.query(
-            `SELECT a.id, a.appointment_date, a.appointment_time, 
-                    u.name as patient_name, s.name as specialty_name, a.status
+        let query = `SELECT a.id, a.appointment_date, a.appointment_time, 
+                     u.name as patient_name, s.name as specialty_name, a.status,
+                     a.insurance, a.appointment_type, a.observation, a.ticket_number, a.doctor_notes
              FROM appointments a
              JOIN users u ON a.user_id = u.id
              JOIN specialties s ON a.specialty_id = s.id
-             WHERE a.doctor_id = ?
-             ORDER BY a.appointment_date, a.appointment_time`,
-            [doctorId]
-        );
+             WHERE a.doctor_id = ?`;
+
+        const params = [doctorId];
+
+        // Add date range filter if provided
+        if (startDate && endDate) {
+            query += ' AND a.appointment_date BETWEEN ? AND ?';
+            params.push(startDate, endDate);
+        } else if (startDate) {
+            query += ' AND a.appointment_date >= ?';
+            params.push(startDate);
+        } else if (endDate) {
+            query += ' AND a.appointment_date <= ?';
+            params.push(endDate);
+        }
+
+        query += ' ORDER BY a.appointment_date, a.appointment_time';
+
+        const [rows] = await db.query(query, params);
         res.json(rows);
     } catch (error) {
         res.status(500).json({ message: 'Error fetching doctor appointments', error: error.message });
+    }
+});
+
+// Assign Room to Doctor
+router.put('/doctors/:id/room', async (req, res) => {
+    const doctorId = req.params.id;
+    const { room } = req.body;
+
+    if (!room) {
+        return res.status(400).json({ message: 'Room is required' });
+    }
+
+    try {
+        await db.query('UPDATE doctors SET room = ? WHERE id = ?', [room, doctorId]);
+        res.json({ message: 'Room assigned successfully' });
+    } catch (error) {
+        console.error('Error assigning room:', error);
+        res.status(500).json({ message: 'Error assigning room' });
     }
 });
 

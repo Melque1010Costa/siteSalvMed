@@ -4,6 +4,7 @@ const cors = require('cors');
 const path = require('path');
 require('dotenv').config();
 
+
 const app = express();
 const port = process.env.PORT || 3000;
 
@@ -13,16 +14,22 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.use((req, res, next) => {
+    console.log(`[Request] ${req.method} ${req.url}`);
+    next();
+});
+
 // Routes
 const apiRoutes = require('./routes/api');
 const adminRoutes = require('./routes/admin');
 const doctorRoutes = require('./routes/doctor');
 const examRoutes = require('./routes/exams');
 
-app.use('/api', apiRoutes);
+
 app.use('/api/admin', adminRoutes);
 app.use('/api/doctor', doctorRoutes);
 app.use('/api/exams', examRoutes);
+app.use('/api', apiRoutes);
 app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
 
 // Serve frontend

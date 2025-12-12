@@ -63,21 +63,7 @@ router.post('/upload-profile', upload.single('profilePic'), async (req, res) => 
     }
 });
 
-// Register User
-router.post('/register', async (req, res) => {
-    const { name, email, password, phone } = req.body;
-    try {
-        const hashedPassword = await bcrypt.hash(password, 10);
-        const [result] = await db.query(
-            'INSERT INTO users (name, email, password, phone) VALUES (?, ?, ?, ?)',
-            [name, email, hashedPassword, phone]
-        );
-        res.status(201).json({ message: 'User registered successfully', userId: result.insertId });
-    } catch (error) {
-        console.error('Detailed error registering user:', error);
-        res.status(500).json({ message: 'Error registering user', error: error.message });
-    }
-});
+
 
 // Login User
 router.post('/login', async (req, res) => {
@@ -90,11 +76,24 @@ router.post('/login', async (req, res) => {
         const user = users[0];
         const match = await bcrypt.compare(password, user.password);
         if (match) {
+            let doctorId = null;
+            if (user.role === 'doctor') {
+                const [docs] = await db.execute('SELECT id FROM doctors WHERE user_id = ?', [user.id]);
+                if (docs.length > 0) doctorId = docs[0].id;
+            }
+
             const token = jwt.sign({ id: user.id, email: user.email, role: user.role || 'patient' }, SECRET_KEY, { expiresIn: '1h' });
             res.status(200).json({
                 message: 'Login successful',
                 token,
-                user: { id: user.id, name: user.name, email: user.email, role: user.role || 'patient', profile_pic: user.profile_pic }
+                user: {
+                    id: user.id,
+                    name: user.name,
+                    email: user.email,
+                    role: user.role || 'patient',
+                    profile_pic: user.profile_pic,
+                    doctor_id: doctorId
+                }
             });
         } else {
             res.status(401).json({ message: 'Invalid credentials' });
@@ -170,8 +169,8 @@ router.post('/appointments', async (req, res) => {
         }
 
         const [result] = await db.execute(
-            'INSERT INTO appointments (user_id, specialty_id, doctor_id, appointment_date, appointment_time, insurance, appointment_type, observation) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-            [userId, specialtyId, doctorId, date, time, insurance || null, appointment_type || 'Consulta', observation || null]
+            'INSERT INTO appointments (user_id, specialty_id, doctor_id, appointment_date, appointment_time, insurance, appointment_type, observation, ticket_number) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+            [userId, specialtyId, doctorId, date, time, insurance || null, appointment_type || 'Consulta', observation || null, `S${Math.floor(100 + Math.random() * 900)}`]
         );
         res.status(201).json({ message: 'Appointment booked successfully', appointmentId: result.insertId });
     } catch (error) {
@@ -185,9 +184,12 @@ router.get('/appointments', async (req, res) => {
     const { userId } = req.query;
     try {
         const [rows] = await db.execute(`
-            SELECT a.id, s.name as specialty, a.appointment_date, a.appointment_time, a.status 
+            SELECT a.id, s.name as specialty, a.appointment_date, a.appointment_time, a.status, 
+                   u.name as doctor_name, a.insurance, a.appointment_type, a.observation, a.doctor_notes, a.ticket_number
             FROM appointments a 
             JOIN specialties s ON a.specialty_id = s.id 
+            JOIN doctors d ON a.doctor_id = d.id
+            JOIN users u ON d.user_id = u.id
             WHERE a.user_id = ?
             ORDER BY a.appointment_date DESC, a.appointment_time DESC
         `, [userId]);
@@ -216,6 +218,29 @@ router.get('/stats', async (req, res) => {
     } catch (error) {
         console.error('Error fetching stats:', error);
         res.status(500).json({ message: 'Error fetching stats' });
+    }
+});
+
+
+
+
+
+// Search Patients (Doctor only)
+router.get('/patients/search', async (req, res) => {
+    const { query } = req.query;
+    if (!query || query.length < 3) return res.json([]);
+
+    try {
+        const [rows] = await db.execute(`
+            SELECT id, name, email, phone 
+            FROM users 
+            WHERE role = 'patient' AND (name LIKE ? OR email LIKE ?)
+            LIMIT 10
+        `, [`%${query}%`, `%${query}%`]);
+        res.json(rows);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Error searching patients' });
     }
 });
 
